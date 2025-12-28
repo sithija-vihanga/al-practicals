@@ -6,4 +6,7 @@ export { SimplePendulum } from './SimplePendulum';
 export { OhmsLaw } from './OhmsLaw';
 export { ConvexLens } from './ConvexLens';
 export { Titration } from './Titration';
+export { FlameTest } from './FlameTest';
+export { QualitativeAnalysis } from './QualitativeAnalysis';
+export { MetreBridge } from './MetreBridge';
 export { SimulatorLoader } from './SimulatorLoader';

@@ -54,6 +54,30 @@ const Titration = dynamic(
   }
 );
 
+const FlameTest = dynamic(
+  () => import('./FlameTest').then((mod) => ({ default: mod.FlameTest })),
+  {
+    loading: () => <SimulatorLoading name="Flame Test" />,
+    ssr: false
+  }
+);
+
+const QualitativeAnalysis = dynamic(
+  () => import('./QualitativeAnalysis').then((mod) => ({ default: mod.QualitativeAnalysis })),
+  {
+    loading: () => <SimulatorLoading name="Qualitative Analysis" />,
+    ssr: false
+  }
+);
+
+const MetreBridge = dynamic(
+  () => import('./MetreBridge').then((mod) => ({ default: mod.MetreBridge })),
+  {
+    loading: () => <SimulatorLoading name="Metre Bridge" />,
+    ssr: false
+  }
+);
+
 function SimulatorLoading({ name }: { name: string }) {
   return (
     <div className="flex h-[400px] flex-col items-center justify-center">
@@ -106,11 +130,25 @@ export function SimulatorLoader({ practicalId, practicalTitle, simulationType, g
     case 'phy-005':
       return <ConvexLens />;
 
-    // Chemistry practicals
+    case 'phy-006':
+      return <MetreBridge />;
+
+    // Chemistry practicals - Titrations
     case 'chem-001':
     case 'chem-002':
     case 'chem-003':
       return <Titration />;
+
+    // Chemistry - Qualitative Analysis
+    case 'chem-004':
+    case 'chem-005':
+    case 'chem-006':
+    case 'chem-007':
+      return <QualitativeAnalysis />;
+
+    // Chemistry - Flame Test
+    case 'chem-010':
+      return <FlameTest />;
 
     default:
       return <ComingSoon practicalTitle={practicalTitle} simulationType={simulationType} />;
